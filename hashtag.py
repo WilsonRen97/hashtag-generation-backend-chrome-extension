@@ -15,9 +15,12 @@ def extract_hashtags_from_pdf(pdf_path):
         if text:
             # Find all words that start with #
             found_hashtags = re.findall(r'#\w+', text)
+            # remove all duplicates
+            found_hashtags = list(set(found_hashtags))
+            # Add found hashtags to the list
             hashtags.extend(found_hashtags)
 
-            # before storing, remove the # symbol
+    # before storing, remove the # symbol
     hashtags = [tag[1:] for tag in hashtags]
 
     return hashtags
